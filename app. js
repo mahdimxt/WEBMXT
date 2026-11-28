@@ -1136,4 +1136,413 @@ if ($("profileBtn")) {
 }
 
 
-if ($("saveProfileBtn
+if ($("saveProfileBtn")) {
+
+  $("saveProfileBtn").onclick = async () => {
+
+    const name = $("profileName").value.trim();
+
+    const bio = $("profileBio").value.trim();
+
+    if (name.length < 2) {
+      toast("نام باید حداقل ۲ حرف باشد");
+      return;
+    }
+
+    try {
+
+      username = name;
+
+      await db.ref("users/" + currentUser.uid).update({
+
+        name: name,
+        bio: bio
+
+      });
+
+      profileModal.classList.add("hidden");
+
+      toast("پروفایل ذخیره شد");
+
+    } catch (error) {
+
+      toast(error.message);
+
+    }
+
+  };
+
+}
+
+
+// ========================================
+// LOGOUT
+// ========================================
+
+if ($("logoutBtn")) {
+
+  $("logoutBtn").onclick = async () => {
+
+    if (!confirm("از حساب خارج می‌شوی؟")) return;
+
+    try {
+
+      closeCurrentChat();
+
+      await db.ref("users/" + currentUser.uid).update({
+
+        online: false,
+        lastSeen: Date.now()
+
+      });
+
+      await auth.signOut();
+
+      location.reload();
+
+    } catch (error) {
+
+      toast(error.message);
+
+    }
+
+  };
+
+}
+
+
+// ========================================
+// FILE BUTTON
+// ========================================
+
+if ($("fileBtn")) {
+
+  $("fileBtn").onclick = () => {
+    toast("برای ارسال آنلاین فایل، Firebase Storage لازم است");
+  };
+
+}
+
+
+// ========================================
+// VOICE RECORDING
+// ========================================
+
+if ($("voiceBtn")) {
+
+  $("voiceBtn").onclick = async () => {
+
+    if (recording) {
+
+      mediaRecorder.stop();
+
+      recording = false;
+
+      $("voiceBtn").textContent = "🎤";
+
+      toast("ضبط متوقف شد");
+
+      return;
+
+    }
+
+    try {
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+      audioChunks = [];
+
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = event => {
+        audioChunks.push(event.data);
+      };
+
+      mediaRecorder.onstop = () => {
+
+        const blob = new Blob(audioChunks, {
+          type: mediaRecorder.mimeType || "audio/webm"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const audio = new Audio(url);
+
+        audio.controls = true;
+
+        toast("ویس ضبط شد؛ ارسال آنلاین فعال نیست");
+
+        stream.getTracks().forEach(track => track.stop());
+
+      };
+
+      mediaRecorder.start();
+
+      recording = true;
+
+      $("voiceBtn").textContent = "⏹️";
+
+      toast("در حال ضبط...");
+
+    } catch (error) {
+
+      toast("دسترسی میکروفون ممکن نیست");
+
+    }
+
+  };
+
+}
+
+
+// ========================================
+// EMOJI
+// ========================================
+
+if ($("emojiBtn") && $("emojiPanel")) {
+
+  $("emojiBtn").onclick = () => {
+
+    $("emojiPanel").classList.toggle("hidden");
+
+  };
+
+  $("emojiPanel").querySelectorAll("span")
+    .forEach(emoji => {
+
+      emoji.onclick = () => {
+
+        messageInput.value += emoji.textContent;
+
+        $("emojiPanel").classList.add("hidden");
+
+        messageInput.focus();
+
+      };
+
+    });
+
+}
+
+
+// ========================================
+// SEARCH
+// ========================================
+
+function applySearch() {
+
+  const input = $("searchInput");
+
+  if (!input) return;
+
+  const query = input.value.trim().toLowerCase();
+
+  document.querySelectorAll(".chat-item").forEach(item => {
+
+    item.style.display =
+      item.textContent.toLowerCase().includes(query)
+      ? "flex"
+      : "none";
+
+  });
+
+}
+
+
+if ($("searchInput")) {
+
+  $("searchInput").addEventListener("input", () => {
+
+    applySearch();
+
+    renderMessages();
+
+  });
+
+}
+
+
+// ========================================
+// MODAL CLOSE
+// ========================================
+
+document.querySelectorAll("[data-close]").forEach(button => {
+
+  button.onclick = () => {
+
+    const id = button.dataset.close;
+
+    const modal = $(id);
+
+    if (modal) {
+      modal.classList.add("hidden");
+    }
+
+  };
+
+});
+
+
+// ========================================
+// SETTINGS
+// ========================================
+
+if ($("chatMenuBtn")) {
+
+  $("chatMenuBtn").onclick = () => {
+
+    settingsModal.classList.remove("hidden");
+
+  };
+
+}
+
+
+// ========================================
+// THEME
+// ========================================
+
+if ($("themeBtn")) {
+
+  $("themeBtn").onclick = () => {
+
+    document.body.classList.toggle("light");
+
+    const light = document.body.classList.contains("light");
+
+    localStorage.setItem("mahdiChatTheme", light ? "light" : "dark");
+
+    toast(light ? "حالت روشن فعال شد" : "حالت تاریک فعال شد");
+
+  };
+
+}
+
+
+// بارگذاری تم ذخیره‌شده
+
+if (localStorage.getItem("mahdiChatTheme") === "light") {
+  document.body.classList.add("light");
+}
+
+
+// ========================================
+// NOTIFICATIONS
+// ========================================
+
+if ($("notificationBtn")) {
+
+  $("notificationBtn").onclick = async () => {
+
+    if (!("Notification" in window)) {
+      toast("اعلان در این مرورگر پشتیبانی نمی‌شود");
+      return;
+    }
+
+    try {
+
+      const permission = await Notification.requestPermission();
+
+      if (permission === "granted") {
+
+        notificationEnabled = true;
+
+        toast("اجازه اعلان فعال شد");
+
+      } else {
+
+        toast("اجازه اعلان داده نشد");
+
+      }
+
+    } catch (error) {
+
+      toast("فعال‌سازی اعلان ناموفق بود");
+
+    }
+
+  };
+
+}
+
+
+// ========================================
+// BACK BUTTON
+// ========================================
+
+if ($("backBtn")) {
+
+  $("backBtn").onclick = () => {
+
+    closeCurrentChat();
+
+    messages.innerHTML = "";
+
+    currentChat = null;
+    currentChatType = null;
+
+    allMessages = {};
+
+    replyData = null;
+
+    $("replyBox").classList.add("hidden");
+
+    $("pinnedMessage").classList.add("hidden");
+
+    $("typingIndicator").classList.add("hidden");
+
+    chatContent.classList.add("hidden");
+
+    chatWelcome.classList.remove("hidden");
+
+    chatPanel.classList.remove("mobile-chat-open");
+
+    sidebar.classList.remove("mobile-hidden");
+
+  };
+
+}
+
+
+// ========================================
+// GENERAL EVENTS
+// ========================================
+
+function setupEvents() {
+
+  // بستن پنجره تنظیمات با کلیک بیرون آن
+
+  [profileModal, groupModal, settingsModal].forEach(modal => {
+
+    if (!modal) return;
+
+    modal.addEventListener("click", event => {
+
+      if (event.target === modal) {
+        modal.classList.add("hidden");
+      }
+
+    });
+
+  });
+
+  // جلوگیری از ارسال فرم ناخواسته
+
+  document.querySelectorAll("form").forEach(form => {
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+    });
+
+  });
+
+}
+
+
+// ========================================
+// END
+// ========================================
+
+console.log("Mahdi Chat Pro loaded successfully");
