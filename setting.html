@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنظیمات | MXT Chat</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="chat.html" class="back-btn">‹</a>
+    <h1>تنظیمات</h1>
+    <div class="logo">MXT</div>
+</header>
+
+<main class="container">
+
+    <a href="profile.html" class="profile-card">
+        <div class="profile-avatar">M</div>
+        <div class="profile-info">
+            <h2>پروفایل من</h2>
+            <p>ویرایش نام، نام کاربری و تصویر</p>
+        </div>
+        <span class="arrow">‹</span>
+    </a>
+
+    <h3 class="section-title">شخصی‌سازی</h3>
+
+    <a href="appearance.html" class="setting-item">
+        <div class="setting-icon purple">◐</div>
+        <div class="setting-info">
+            <strong>ظاهر برنامه</strong>
+            <small>پوسته و رنگ‌بندی</small>
+        </div>
+        <span class="arrow">‹</span>
+    </a>
+
+    <a href="privacy.html" class="setting-item">
+        <div class="setting-icon blue">♧</div>
+        <div class="setting-info">
+            <strong>حریم خصوصی و امنیت</strong>
+            <small>تنظیمات امنیت حساب</small>
+        </div>
+        <span class="arrow">‹</span>
+    </a>
+
+    <h3 class="section-title">تنظیمات عمومی</h3>
+
+    <div class="setting-item">
+        <div class="setting-icon green">♬</div>
+        <div class="setting-info">
+            <strong>صدای اعلان‌ها</strong>
+            <small>تنظیم ترجیح صدای اعلان</small>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="soundToggle">
+            <span></span>
+        </label>
+    </div>
+
+    <div class="setting-item">
+        <div class="setting-icon orange">◉</div>
+        <div class="setting-info">
+            <strong>لرزش</strong>
+            <small>تنظیم ترجیح لرزش</small>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="vibrationToggle">
+            <span></span>
+        </label>
+    </div>
+
+    <h3 class="section-title">درباره برنامه</h3>
+
+    <div class="about-card">
+        <div class="about-logo">MXT</div>
+        <h2>MXT Chat</h2>
+        <p>پیام‌رسان سریع و مدرن</p>
+        <small>نسخه 1.0.0</small>
+    </div>
+
+    <button id="logoutBtn" class="logout-btn">
+        خروج از حساب کاربری
+    </button>
+
+</main>
+
+<script type="module" src="settings.js"></script>
+</body>
+</html>
