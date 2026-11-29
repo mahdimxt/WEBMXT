@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حریم خصوصی | MXT Chat</title>
+    <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="settings.html">‹</a>
+    <h1>حریم خصوصی و امنیت</h1>
+    <span>MXT</span>
+</header>
+
+<main class="container">
+
+    <div class="security-card">
+        <div class="security-icon">♧</div>
+        <h2>امنیت حساب شما</h2>
+        <p>
+            تنظیمات مربوط به حریم خصوصی حساب خود را مدیریت کنید.
+        </p>
+    </div>
+
+    <h3>حریم خصوصی</h3>
+
+    <div class="privacy-item">
+        <div>
+            <strong>نمایش وضعیت آنلاین</strong>
+            <small>اجازه نمایش وضعیت آنلاین</small>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="onlineToggle" checked>
+            <span></span>
+        </label>
+    </div>
+
+    <div class="privacy-item">
+        <div>
+            <strong>نمایش آخرین بازدید</strong>
+            <small>اجازه نمایش زمان آخرین بازدید</small>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="lastSeenToggle" checked>
+            <span></span>
+        </label>
+    </div>
+
+    <div class="privacy-item">
+        <div>
+            <strong>تأیید خوانده شدن پیام</strong>
+            <small>اجازه ارسال رسید خواندن پیام</small>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="readToggle" checked>
+            <span></span>
+        </label>
+    </div>
+
+    <h3>امنیت حساب</h3>
+
+    <button id="resetPassword" class="action-btn">
+        ارسال ایمیل بازیابی رمز عبور
+    </button>
+
+    <button id="savePrivacy" class="save-btn">
+        ذخیره تنظیمات حریم خصوصی
+    </button>
+
+    <p class="note">
+        تغییرات حریم خصوصی ذخیره می‌شوند؛ برای اعمال کامل آن‌ها در نمایش وضعیت کاربران و رسید پیام‌ها، باید منطق صفحات گفتگو و فهرست کاربران نیز به این تنظیمات متصل شود.
+    </p>
+
+</main>
+
+<script type="module" src="privacy.js"></script>
+</body>
+</html>
