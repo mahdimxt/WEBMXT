@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+
+  <title>پروفایل | MXT Chat</title>
+
+  <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+  <main class="profile-container">
+
+    <header class="top-bar">
+
+      <button id="backBtn" class="back-btn" type="button">
+        ‹
+      </button>
+
+      <h1>پروفایل من</h1>
+
+      <div class="top-space"></div>
+
+    </header>
+
+
+    <section class="profile-card">
+
+      <div class="avatar-section">
+
+        <div id="avatarPreview" class="avatar avatar-1">
+          <span id="avatarLetter">M</span>
+        </div>
+
+        <h2 id="profileTitle">کاربر MXT</h2>
+
+        <p>ظاهر پروفایل خودت را انتخاب کن</p>
+
+      </div>
+
+
+      <div class="avatar-picker">
+
+        <button type="button" class="avatar-option selected" data-avatar="1">
+          <span class="avatar-style avatar-1">M</span>
+        </button>
+
+        <button type="button" class="avatar-option" data-avatar="2">
+          <span class="avatar-style avatar-2">M</span>
+        </button>
+
+        <button type="button" class="avatar-option" data-avatar="3">
+          <span class="avatar-style avatar-3">M</span>
+        </button>
+
+        <button type="button" class="avatar-option" data-avatar="4">
+          <span class="avatar-style avatar-4">M</span>
+        </button>
+
+        <button type="button" class="avatar-option" data-avatar="5">
+          <span class="avatar-style avatar-5">M</span>
+        </button>
+
+        <button type="button" class="avatar-option" data-avatar="6">
+          <span class="avatar-style avatar-6">M</span>
+        </button>
+
+      </div>
+
+
+      <form id="profileForm">
+
+        <div class="form-group">
+
+          <label for="displayName">
+            نام نمایشی
+          </label>
+
+          <input
+            type="text"
+            id="displayName"
+            maxlength="30"
+            placeholder="نام خود را وارد کن"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="username">
+            نام کاربری
+          </label>
+
+          <div class="username-input">
+
+            <span>@</span>
+
+            <input
+              type="text"
+              id="username"
+              maxlength="20"
+              placeholder="username"
+              autocomplete="off"
+              required
+            >
+
+          </div>
+
+          <small id="usernameHelp">
+            نام کاربری باید انگلیسی باشد و فقط حروف، عدد و زیرخط داشته باشد.
+          </small>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="bio">
+            درباره من
+          </label>
+
+          <textarea
+            id="bio"
+            maxlength="120"
+            placeholder="چند کلمه درباره خودت بنویس..."
+          ></textarea>
+
+          <div class="counter">
+            <span id="bioCounter">۰</span>
+            <span>/ ۱۲۰</span>
+          </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>ایمیل حساب</label>
+
+          <div class="email-box">
+            <span>✉</span>
+            <span id="emailText">در حال دریافت...</span>
+          </div>
+
+        </div>
+
+
+        <button type="submit" id="saveBtn" class="save-btn">
+          ذخیره تغییرات
+        </button>
+
+        <div id="messageBox" class="message-box"></div>
+
+      </form>
+
+    </section>
+
+
+    <div class="profile-footer">
+      <span>MXT</span> CHAT
+    </div>
+
+  </main>
+
+
+  <script type="module" src="profile.js"></script>
+
+</body>
+</html>
