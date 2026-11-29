@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080d1b;
+    color: #fff;
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: #10182b;
+    border-bottom: 1px solid #202b42;
+}
+
+.topbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 32px;
+}
+
+.topbar h1 {
+    font-size: 16px;
+}
+
+.topbar span {
+    color: #58aaff;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 15px 35px;
+}
+
+.security-card {
+    background: linear-gradient(135deg, #142c4d, #302052);
+    padding: 23px;
+    border-radius: 17px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.security-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.security-card h2 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.security-card p {
+    color: #c1cde1;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.container > h3 {
+    color: #9cb0d2;
+    font-size: 14px;
+    margin: 24px 5px 13px;
+}
+
+.privacy-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: #111b30;
+    border: 1px solid #202d47;
+    border-radius: 14px;
+}
+
+.privacy-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.privacy-item small {
+    color: #8d9bb6;
+    font-size: 11px;
+}
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    display: none;
+}
+
+.switch span {
+    position: absolute;
+    inset: 0;
+    background: #34425d;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.switch span::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 3px;
+    right: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.switch input:checked + span {
+    background: #168cff;
+}
+
+.switch input:checked + span::before {
+    transform: translateX(-20px);
+}
+
+.action-btn,
+.save-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.action-btn {
+    color: #65b7ff;
+    background: #142b49;
+    border: 1px solid #28517b;
+}
+
+.save-btn {
+    color: white;
+    background: #168cff;
+    border: none;
+}
+
+.note {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #111b30;
+    color: #8d9bb6;
+    font-size: 11px;
+    line-height: 2;
+}
