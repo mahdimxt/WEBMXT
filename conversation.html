@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+
+  <title>گفتگو | MXT Chat</title>
+
+  <link rel="stylesheet" href="conversation.css">
+</head>
+
+<body>
+
+  <div class="conversation">
+
+    <header class="chat-header">
+
+      <button class="icon-btn back-btn" id="backBtn" type="button">
+        ‹
+      </button>
+
+      <div class="profile">
+
+        <div class="profile-avatar avatar-1" id="personAvatar">
+          ?
+          <span class="online-dot" id="onlineDot"></span>
+        </div>
+
+        <div class="profile-info">
+          <strong id="personName">کاربر</strong>
+          <small id="personStatus">در حال اتصال...</small>
+        </div>
+
+      </div>
+
+      <div class="header-actions">
+
+        <button class="icon-btn" type="button" title="تماس صوتی">
+          ☎
+        </button>
+
+        <button class="icon-btn" type="button" title="تماس تصویری">
+          ▣
+        </button>
+
+        <button class="icon-btn" type="button" id="moreBtn" title="بیشتر">
+          ⋮
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <main class="chat-content">
+
+      <div class="date-divider">
+        <span>گفتگوی شما</span>
+      </div>
+
+      <div id="messages" class="messages">
+
+        <div class="loading-messages">
+          <div class="loader"></div>
+          <span>در حال دریافت پیام‌ها...</span>
+        </div>
+
+      </div>
+
+    </main>
+
+
+    <form id="messageForm" class="composer">
+
+      <button
+        class="composer-icon"
+        type="button"
+        id="attachmentBtn"
+        title="پیوست"
+      >
+        ＋
+      </button>
+
+      <div class="input-wrapper">
+
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="پیامت رو بنویس..."
+          autocomplete="off"
+          maxlength="4000"
+        >
+
+        <button
+          class="emoji-btn"
+          type="button"
+          id="emojiBtn"
+          title="ایموجی"
+        >
+          ☺
+        </button>
+
+      </div>
+
+      <button class="send-btn" type="submit" title="ارسال">
+        ➤
+      </button>
+
+    </form>
+
+
+    <div class="footer-brand">
+      <span>MXT</span> CHAT
+    </div>
+
+  </div>
+
+
+  <script type="module" src="conversation.js"></script>
+
+</body>
+</html>
