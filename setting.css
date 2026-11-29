@@ -1,0 +1,211 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080d1b;
+    color: #f4f6ff;
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: #10182b;
+    border-bottom: 1px solid #202b42;
+}
+
+.topbar h1 {
+    font-size: 19px;
+}
+
+.back-btn {
+    color: #fff;
+    text-decoration: none;
+    font-size: 32px;
+}
+
+.logo,
+.about-logo {
+    background: linear-gradient(135deg, #168cff, #8b5cf6);
+    padding: 9px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 15px 35px;
+}
+
+.profile-card,
+.setting-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: #111b30;
+    border: 1px solid #202d47;
+    border-radius: 16px;
+    color: white;
+    text-decoration: none;
+}
+
+.profile-avatar {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #168cff, #9333ea);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.profile-info,
+.setting-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.profile-info p,
+.setting-info small {
+    color: #8d9bb6;
+    font-size: 12px;
+}
+
+.section-title {
+    color: #8da4ca;
+    font-size: 13px;
+    margin: 25px 5px 12px;
+}
+
+.setting-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.purple {
+    background: #39275e;
+    color: #b98aff;
+}
+
+.blue {
+    background: #183a61;
+    color: #58b5ff;
+}
+
+.green {
+    background: #174a3d;
+    color: #50e0a6;
+}
+
+.orange {
+    background: #593b20;
+    color: #ffb75c;
+}
+
+.setting-info strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.arrow {
+    color: #7888a5;
+    font-size: 25px;
+}
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    display: none;
+}
+
+.switch span {
+    position: absolute;
+    inset: 0;
+    background: #34425d;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.switch span::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 3px;
+    right: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.switch input:checked + span {
+    background: #168cff;
+}
+
+.switch input:checked + span::before {
+    transform: translateX(-20px);
+}
+
+.about-card {
+    background: #111b30;
+    border: 1px solid #202d47;
+    border-radius: 17px;
+    text-align: center;
+    padding: 22px;
+}
+
+.about-logo {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.about-card h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.about-card p,
+.about-card small {
+    color: #8d9bb6;
+    font-size: 12px;
+    display: block;
+    margin-top: 7px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: 1px solid #79334b;
+    border-radius: 13px;
+    background: #351b2b;
+    color: #ff718d;
+    font-size: 14px;
+    cursor: pointer;
+}
