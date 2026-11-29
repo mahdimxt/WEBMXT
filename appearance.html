@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ظاهر برنامه | MXT Chat</title>
+    <link rel="stylesheet" href="appearance.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="settings.html">‹</a>
+    <h1>ظاهر برنامه</h1>
+    <span>MXT</span>
+</header>
+
+<main class="container">
+
+    <h3>انتخاب پوسته</h3>
+
+    <div class="theme-options">
+
+        <button class="theme-card" data-theme="dark">
+            <div class="theme-preview dark-preview"></div>
+            <span>تیره</span>
+        </button>
+
+        <button class="theme-card" data-theme="light">
+            <div class="theme-preview light-preview"></div>
+            <span>روشن</span>
+        </button>
+
+        <button class="theme-card" data-theme="system">
+            <div class="theme-preview system-preview"></div>
+            <span>سیستم</span>
+        </button>
+
+    </div>
+
+    <h3>رنگ اصلی برنامه</h3>
+
+    <div class="color-options">
+        <button data-color="#168cff" style="--c:#168cff"></button>
+        <button data-color="#8b5cf6" style="--c:#8b5cf6"></button>
+        <button data-color="#10b981" style="--c:#10b981"></button>
+        <button data-color="#f43f5e" style="--c:#f43f5e"></button>
+        <button data-color="#f59e0b" style="--c:#f59e0b"></button>
+    </div>
+
+    <h3>اندازه نوشته</h3>
+
+    <div class="font-options">
+        <button data-size="small">کوچک</button>
+        <button data-size="medium">متوسط</button>
+        <button data-size="large">بزرگ</button>
+    </div>
+
+    <div class="preview-box">
+        <h3>پیش‌نمایش</h3>
+        <div class="preview-message">
+            سلام! به MXT Chat خوش آمدی.
+        </div>
+    </div>
+
+    <button id="saveAppearance">ذخیره تنظیمات</button>
+
+</main>
+
+<script type="module" src="appearance.js"></script>
+</body>
+</html>
